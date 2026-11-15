@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Acme Design Co.",
+    "email": "jane@acmedesign.com",
+    "phone": "514-555-0123",
+    "address": "123 Rue Sainte-Catherine O., Montréal, QC"
+  },
+  {
+    "id": 2,
+    "name": "Northwind Consulting",
+    "email": "billing@northwind.ca",
+    "phone": "438-555-0147",
+    "address": "456 Boulevard Saint-Laurent, Montréal, QC"
+  },
+  {
+    "id": 3,
+    "name": "Bluebird Bakery",
+    "email": "owner@bluebirdbakery.com",
+    "phone": "514-555-0188",
+    "address": "78 Avenue du Mont-Royal E., Montréal, QC"
+  },
+  {
+    "id": 4,
+    "name": "Summit Fitness Studio",
+    "email": "accounts@summitfitness.ca",
+    "phone": "450-555-0162",
+    "address": "910 Rue Principale, Laval, QC"
+  },
+  {
+    "id": 5,
+    "name": "Lumen Photography",
+    "email": "hello@lumenphoto.com",
+    "phone": "819-555-0105",
+    "address": "22 Rue Wellington, Sherbrooke, QC"
+  }
+]

@@ -1,0 +1,98 @@
+/* Login page: builds on home.css (load it first) */
+
+.login h1 {
+  font-size: 56px;
+}
+
+.login p {
+  font-size: 20px;
+}
+
+.form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 14px;
+  color: #b3b3b3;
+  padding-left: 24px;
+}
+
+.field input {
+  font-family: inherit;
+  font-size: 16px;
+  color: #ffffff;
+  background: #000000;
+  border: 1px solid #666666;
+  border-radius: 999px;
+  padding: 16px 24px;
+  color-scheme: dark;
+}
+
+.field input::placeholder {
+  color: #666666;
+}
+
+.field input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-color: #ffffff;
+}
+
+/* Keep autofilled values readable on the dark background.
+   Written as two separate rules so a browser that does not
+   know one selector still applies the other. */
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: 0 0 0 1000px #000000 inset;
+}
+
+.field input:autofill {
+  -webkit-text-fill-color: #ffffff;
+  box-shadow: 0 0 0 1000px #000000 inset;
+}
+
+.forgot {
+  align-self: flex-end;
+  padding-right: 24px;
+  font-size: 14px;
+  color: #b3b3b3;
+}
+
+.forgot:hover,
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.footer a {
+  color: #b3b3b3;
+  text-decoration: underline;
+}
+
+.login .cta {
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+}
+
+/* Small screens */
+@media (max-width: 700px) {
+  .login h1 {
+    font-size: 40px;
+  }
+
+  .login p {
+    font-size: 16px;
+  }
+}
