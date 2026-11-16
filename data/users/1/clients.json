@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "user_id": 1,
+    "name": "Acme Corp",
+    "contact": "Jane Cooper",
+    "email": "billing@acme.com",
+    "phone": "514-555-0101",
+    "address": "120 Rue Sherbrooke O, Montréal, QC"
+  },
+  {
+    "id": 2,
+    "user_id": 1,
+    "name": "Globex Inc",
+    "contact": "Marcus Lee",
+    "email": "ap@globex.com",
+    "phone": "514-555-0102",
+    "address": "455 Boul. René-Lévesque O, Montréal, QC"
+  },
+  {
+    "id": 3,
+    "user_id": 1,
+    "name": "Initech",
+    "contact": "Priya Shah",
+    "email": "accounts@initech.com",
+    "phone": "438-555-0103",
+    "address": "88 Rue Saint-Paul E, Montréal, QC"
+  },
+  {
+    "id": 4,
+    "user_id": 1,
+    "name": "Umbrella Studio",
+    "contact": "Tom Beaulieu",
+    "email": "tom@umbrellastudio.ca",
+    "phone": "514-555-0104",
+    "address": "2300 Rue Notre-Dame O, Montréal, QC"
+  },
+  {
+    "id": 5,
+    "user_id": 1,
+    "name": "Wayne Design Co.",
+    "contact": "Alicia Moreau",
+    "email": "alicia@waynedesign.co",
+    "phone": "450-555-0105",
+    "address": "17 Rue Principale, Laval, QC"
+  }
+]
