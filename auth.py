@@ -38,8 +38,5 @@ def login():
     if user != None and user.get("password") == password:
         session.clear()
         session['user_id'] = user['id']
-    
-
-
 
     return render_template('auth/login.html')
