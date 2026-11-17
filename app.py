@@ -20,7 +20,7 @@ def dashboard():
     return app.send_static_file('html/dash/dashboard.html')
 
 #================= API ====================#
-@app.get("api/clients")
+@app.get("/api/clients")
 def get_clients():
     print('Sending Client list...')
     return jsonify(load("./data/users/1/clients.json"))
