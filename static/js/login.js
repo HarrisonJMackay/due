@@ -9,6 +9,6 @@ form.addEventListener('submit', e => {
 
     console.log(`email: ${email} \n password: ${password}`);
 
-    //this will be replaced with some auth logic before the redirect
-    window.location.href = "app/dash.html";
+    //TODO this will be replaced with some auth logic before the redirect
+    window.location.href = "/dashboard";
 }) 
