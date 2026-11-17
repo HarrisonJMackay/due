@@ -1,0 +1,26 @@
+h1 {
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+main {
+    display:flex;
+    justify-content: center;
+}
+
+.name-container {
+    background-color: white;
+    color: black;
+    border-radius: 10px;
+    aspect-ratio: 3/1;
+    font-size: 18px;
+
+}
+
+.vertical-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
