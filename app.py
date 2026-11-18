@@ -28,17 +28,20 @@ def dashboard():
 #================= API ====================#
 @app.get("/api/clients")
 def get_clients():
-    print('Sending Client list...')
-    return jsonify(load("./data/users/1/clients.json"))
+    print(f'Sending Client list for user_id: {session.get("user_id")}')
+    return jsonify(load(f"./data/users/{session.get("user_id")}/clients.json"))
 
 @app.get("/api/invoices")
 def get_invoices():
-    client_id = request.args.get('client_id')
-    invoices = load("./data/users/1/invoices.json")
+    
+    client_id = request.args.get('client_id', type=int)
+    invoices = load(f"./data/users/{session.get('user_id')}/invoices.json")
     payload = []
     for invoice in invoices:
         if invoice['client_id'] == client_id:
             payload.append(invoice)
+    print(f"Sending invoices for user_id: {session.get('user_id')}")
+    print(payload)
     return jsonify(payload)
 
 
