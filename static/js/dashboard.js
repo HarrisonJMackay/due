@@ -1,7 +1,20 @@
+const clientContainer = document.getElementById('container')
+
+async function loadInvoices(clientId) {
+    const result = await fetch("/auth/login", {
+        method: "GET",
+        body: {"client_id": clientId}
+        });
+    const invoices = await result.json()
+
+     
+
+    
+}
+
 async function loadClients() {
     const result = await fetch("api/clients");
     const clients = await result.json()
-    const clientContainer = document.getElementById('client-container')
 
     const clientList = []
 
@@ -11,6 +24,7 @@ async function loadClients() {
         clientElement.id = client.id
         clientElement.classList.add("name-container") 
         clientElement.innerHTML = client.name
+        clientElement.addEventListener('click', () => {loadInvoices(client.id)})
         clientList.push(clientElement)
     } )
 
@@ -20,3 +34,5 @@ async function loadClients() {
 }
 
 loadClients()
+
+

@@ -1,5 +1,6 @@
 import json
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
@@ -24,3 +25,26 @@ def dashboard():
 def get_clients():
     print('Sending Client list...')
     return jsonify(load("./data/users/1/clients.json"))
+
+@app.get("/api/invoices")
+def get_invoices():
+    client_id = request.args.get('client_id')
+    invoices = load("./data/users/1/invoices.json")
+    payload = []
+    for invoice in invoices:
+        if invoice['client_id'] == client_id:
+            payload.append(invoice)
+    return jsonify(payload)
+
+
+#================== AUTH ==================#
+@app.post("/auth/login")
+def authenticate():
+    users = load('./data/auth/auth.json')
+    auth = request.form
+
+    for user in users:
+        if user["email"] == auth.get('email') and user['password'] == auth.get('password'):
+            return jsonify({'user_id': user['user_id']}), 200
+
+    return jsonify({'error': 'Invalid email or password'}), 401
