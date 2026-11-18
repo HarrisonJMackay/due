@@ -1,8 +1,13 @@
 import json
-from flask import Flask, jsonify, request
+import os
+from flask import Flask, jsonify, request, session
 from werkzeug.security import generate_password_hash, check_password_hash
+from dotenv import load_dotenv 
+
+load_dotenv()
 
 app = Flask(__name__)
+app.config['SECRET_KEY']= os.environ.get('SECRET_KEY')
 
 def load(path):
     with open(path, encoding="utf-8") as f:
@@ -45,6 +50,8 @@ def authenticate():
 
     for user in users:
         if user["email"] == auth.get('email') and user['password'] == auth.get('password'):
+            session['user_id'] = user['user_id']
             return jsonify({'user_id': user['user_id']}), 200
+
 
     return jsonify({'error': 'Invalid email or password'}), 401

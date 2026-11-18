@@ -7,9 +7,7 @@ async function loadInvoices(clientId) {
         });
     const invoices = await result.json()
 
-     
-
-    
+    console.log(invoices)
 }
 
 async function loadClients() {
