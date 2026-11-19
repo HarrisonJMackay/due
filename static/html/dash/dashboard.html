@@ -20,6 +20,20 @@
       
     </main>
 
+    <template id="invoice-template">
+        <article class="invoice">
+          <div class="invoice-head">
+            <span class="invoice-number" data-field="number"></span>
+            <span class="status" data-field="status"></span>
+          </div>
+          <dl class="invoice-meta">
+            <div><dt>Issued</dt><dd data-field="issue_date"></dd></div>
+            <div><dt>Due</dt><dd data-field="due_date"></dd></div>
+            <div><dt>Amount</dt><dd class="invoice-amount" data-field="total"></dd></div>
+          </dl>
+        </article>
+    </template>
+
   </div>
 </body>
 </html>

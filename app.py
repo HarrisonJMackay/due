@@ -40,7 +40,7 @@ def get_invoices():
     for invoice in invoices:
         if invoice['client_id'] == client_id:
             payload.append(invoice)
-    print(f"Sending invoices for user_id: {session.get('user_id')}")
+    print(f"Sending invoices for client_id: {client_id}")
     print(payload)
     return jsonify(payload)
 
