@@ -25,6 +25,10 @@ def login():
 def dashboard():
     return app.send_static_file('html/dash/dashboard.html')
 
+@app.route("/invoice")
+def invoice():
+    return app.send_static_file('html/dash/invoice.html')
+
 #================= API ====================#
 @app.get("/api/clients")
 def get_clients():
@@ -33,7 +37,6 @@ def get_clients():
 
 @app.get("/api/invoices")
 def get_invoices():
-    
     client_id = request.args.get('client_id', type=int)
     invoices = load(f"./data/users/{session.get('user_id')}/invoices.json")
     payload = []
@@ -44,6 +47,15 @@ def get_invoices():
     print(payload)
     return jsonify(payload)
 
+@app.get("/api/invoice/id")
+def get_invoice_by_id():
+    invoice_id = request.args.get('id', type=int)
+    invoices = load(f"./data/users/{session.get('user_id')}/invoices.json")
+    for invoice in invoices:
+        if invoice['id'] == invoice_id:
+            print(invoice)
+            return jsonify(invoice)
+            
 
 #================== AUTH ==================#
 @app.post("/auth/login")

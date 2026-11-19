@@ -1,21 +1,30 @@
 const container = document.getElementById('container')
+const clientContainer = document.getElementById('client-container')
+const invoiceContainer = document.getElementById('invoice-container')
 const selector = document.getElementById("title")
-selector.addEventListener('click', loadClients)
 
 async function loadInvoices(clientId) {
     const result = await fetch(`api/invoices?client_id=${clientId}`)
     const invoices = await result.json()
 
-    container.replaceChildren();
+    selector.addEventListener('click', loadClients)
+    invoiceContainer.replaceChildren();
 
     invoices.forEach(invoice => {
-        const node = renderInvoice(invoice)
-
-        container.append(node)
+        const node = renderInvoiceCard(invoice)
+        node.firstElementChild.addEventListener('click', () => { renderInvoice(invoice) })
+        invoiceContainer.append(node)
     })
 }
 
 function renderInvoice(invoice){
+    selector.textContent = "Invoices"
+    selector.addEventListener('click', loadInvoices)
+    window.location.href = `/invoice?id=${invoice.id}`
+}
+
+
+function renderInvoiceCard(invoice){
     const node = document.getElementById("invoice-template").content.cloneNode(true)
     const data = node.querySelectorAll("[data-field]")
 
@@ -29,12 +38,14 @@ function renderInvoice(invoice){
     return node
 }
 
+
+
 async function loadClients() {
-    
     const result = await fetch("api/clients");
     const clients = await result.json()
 
-    container.replaceChildren()
+    clientContainer.replaceChildren()    
+    invoiceContainer.replaceChildren()
 
     const clientList = []
 
@@ -44,13 +55,26 @@ async function loadClients() {
         clientElement.id = client.id
         clientElement.classList.add("name-container") 
         clientElement.innerHTML = client.name
-        clientElement.addEventListener('click', () => {loadInvoices(client.id)})
+        clientElement.addEventListener('click', (event) => {
+            changeClientTab(event)
+            loadInvoices(client.id)
+        })
         clientList.push(clientElement)
     } )
 
-    clientList.forEach(element => {container.append(element)})
+    clientList.forEach(element => {clientContainer.append(element)})
     console.log(clientList)
 
+}
+
+function changeClientTab(event){
+    const clients = clientContainer.childNodes
+
+    clients.forEach(client => {
+        client.classList.remove("active-client")
+    })
+
+    event.target.classList.add("active-client")
 }
 
 loadClients()
