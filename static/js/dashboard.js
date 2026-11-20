@@ -30,10 +30,20 @@ function renderInvoiceCard(invoice){
 
     data.forEach( e => {
         const dataType = e.getAttribute("data-field")
-        e.textContent = invoice[dataType] 
-    })
 
-    node.querySelector('[data-field="status"]').dataset.status = invoice.status;
+        if (dataType === "issue_date" || dataType === "due_date"){
+            e.textContent = (new Date(invoice[dataType])).toLocaleDateString()
+        }else{
+            e.textContent = invoice[dataType] 
+        }
+
+        //TODO Format the amount box properly
+        
+    })
+    
+    const statusString = invoice.paid? "paid":"pending"
+    node.querySelector('[data-field="status"]').dataset.status = statusString;
+    node.querySelector('[data-field="status"]').textContent = statusString;
     
     return node
 }

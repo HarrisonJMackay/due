@@ -4,107 +4,138 @@
     "user_id": 1,
     "client_id": 1,
     "number": "INV-001",
-    "issue_date": "2026-08-03",
-    "due_date": "2026-09-02",
-    "status": "paid",
+    "issue_date": "2026-08-03T04:00:00.000Z",
+    "due_date": "2026-09-02T04:00:00.000Z",
+    "paid": true,
     "items": [
-      { "description": "Website redesign", "quantity": 1, "unit_price": 2400.00 },
-      { "description": "Logo refresh", "quantity": 1, "unit_price": 600.00 }
+      {
+        "description": "Website redesign",
+        "quantity": 1,
+        "unit_price": 2400.0
+      },
+      {
+        "description": "Logo refresh",
+        "quantity": 1,
+        "unit_price": 600.0
+      }
     ],
-    "total": 3000.00
+    "total": 3000.0
   },
   {
     "id": 2,
     "user_id": 1,
     "client_id": 2,
     "number": "INV-002",
-    "issue_date": "2026-09-01",
-    "due_date": "2026-10-01",
-    "status": "paid",
+    "issue_date": "2026-09-01T04:00:00.000Z",
+    "due_date": "2026-10-01T04:00:00.000Z",
+    "paid": true,
     "items": [
-      { "description": "Consulting (hours)", "quantity": 10, "unit_price": 95.00 }
+      {
+        "description": "Consulting (hours)",
+        "quantity": 10,
+        "unit_price": 95.0
+      }
     ],
-    "total": 950.00
+    "total": 950.0
   },
   {
     "id": 3,
     "user_id": 1,
     "client_id": 3,
     "number": "INV-003",
-    "issue_date": "2026-09-20",
-    "due_date": "2026-10-20",
-    "status": "overdue",
+    "issue_date": "2026-09-20T04:00:00.000Z",
+    "due_date": "2026-10-20T04:00:00.000Z",
+    "paid": false,
     "items": [
-      { "description": "Monthly maintenance", "quantity": 1, "unit_price": 450.00 },
-      { "description": "Bug fixes (hours)", "quantity": 6, "unit_price": 80.00 }
+      {
+        "description": "Monthly maintenance",
+        "quantity": 1,
+        "unit_price": 450.0
+      },
+      {
+        "description": "Bug fixes (hours)",
+        "quantity": 6,
+        "unit_price": 80.0
+      }
     ],
-    "total": 930.00
+    "total": 930.0
   },
   {
     "id": 4,
     "user_id": 1,
     "client_id": 1,
     "number": "INV-004",
-    "issue_date": "2026-10-05",
-    "due_date": "2026-11-04",
-    "status": "overdue",
+    "issue_date": "2026-10-05T04:00:00.000Z",
+    "due_date": "2026-11-04T05:00:00.000Z",
+    "paid": false,
     "items": [
-      { "description": "SEO audit", "quantity": 1, "unit_price": 1200.00 }
+      {
+        "description": "SEO audit",
+        "quantity": 1,
+        "unit_price": 1200.0
+      }
     ],
-    "total": 1200.00
+    "total": 1200.0
   },
   {
     "id": 5,
     "user_id": 1,
     "client_id": 4,
     "number": "INV-005",
-    "issue_date": "2026-10-28",
-    "due_date": "2026-11-27",
-    "status": "pending",
+    "issue_date": "2026-10-28T04:00:00.000Z",
+    "due_date": "2026-11-27T05:00:00.000Z",
+    "paid": false,
     "items": [
-      { "description": "Brand identity package", "quantity": 1, "unit_price": 3500.00 },
-      { "description": "Stationery design", "quantity": 1, "unit_price": 750.00 }
+      {
+        "description": "Brand identity package",
+        "quantity": 1,
+        "unit_price": 3500.0
+      },
+      {
+        "description": "Stationery design",
+        "quantity": 1,
+        "unit_price": 750.0
+      }
     ],
-    "total": 4250.00
+    "total": 4250.0
   },
   {
     "id": 6,
     "user_id": 1,
     "client_id": 5,
     "number": "INV-006",
-    "issue_date": "2026-11-02",
-    "due_date": "2026-12-02",
-    "status": "pending",
+    "issue_date": "2026-11-02T05:00:00.000Z",
+    "due_date": "2026-12-02T05:00:00.000Z",
+    "paid": false,
     "items": [
-      { "description": "UI design (hours)", "quantity": 20, "unit_price": 85.00 }
+      {
+        "description": "UI design (hours)",
+        "quantity": 20,
+        "unit_price": 85.0
+      }
     ],
-    "total": 1700.00
+    "total": 1700.0
   },
   {
     "id": 7,
     "user_id": 1,
     "client_id": 2,
     "number": "INV-007",
-    "issue_date": "2026-11-10",
-    "due_date": "2026-12-10",
-    "status": "pending",
+    "issue_date": "2026-11-10T05:00:00.000Z",
+    "due_date": "2026-12-10T05:00:00.000Z",
+    "paid": false,
     "items": [
-      { "description": "Consulting (hours)", "quantity": 8, "unit_price": 95.00 },
-      { "description": "Team workshop", "quantity": 1, "unit_price": 500.00 }
+      {
+        "description": "Consulting (hours)",
+        "quantity": 8,
+        "unit_price": 95.0
+      },
+      {
+        "description": "Team workshop",
+        "quantity": 1,
+        "unit_price": 500.0
+      }
     ],
-    "total": 1260.00
-  },
-  {
-    "id": 8,
-    "user_id": 1,
-    "client_id": 3,
-    "number": "INV-008",
-    "issue_date": "2026-11-14",
-    "due_date": "2026-12-14",
-    "status": "draft",
-    "items": [
-      { "description": "Monthly maintenance", "quantity": 1, "unit_price": 450.00 }
-    ],
-    "total": 450.00
+    "total": 1260.0
   }
 ]

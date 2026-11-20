@@ -1,43 +1,40 @@
 const params = new URLSearchParams(window.location.search)
 const invoiceId = parseInt(params.get("id"))
-console.log(invoiceId)
+const $ = id => document.getElementById(id);
+const TAX_RATE = 0.15
+
+//call the function to get and render the invoice, then store the invoice for updates
+const invoice = renderInvoice()
 
 async function renderInvoice(){
-    const invoice = await fetch(`/api/invoice/id?id=${invoiceId}`)
-    console.log(invoice)
-
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const money = n => new Intl.NumberFormat("en-CA", { style: "currency", currency: invoice.currency }).format(n);
-    const date = s => new Date(s + "T12:00:00").toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
+    const response = await fetch(`/api/invoice/id?id=${invoiceId}`)
+    const invoice = await response.json() 
 
     $("number").textContent = invoice.number;
     $("from").innerHTML = "TEMP DATA";
     $("to").innerHTML = "ADDRESS_DATA";
-    $("issued").textContent = invoice.issue_date
-    $("due").textContent = invoice.due_date
+    $("issued").textContent = ( new Date(invoice.issue_date) ).toLocaleDateString()
+    $("due").textContent = ( new Date(invoice.due_date) ).toLocaleDateString()
 
     $("items").innerHTML = invoice.items.map(i => `
-      <tr><td>${esc(i.desc)}</td><td class="n">${i.qty}</td><td class="n">${money(i.rate)}</td><td class="n">${money(i.qty * i.rate)}</td></tr>`).join("");
+      <tr><td>${i.description}</td><td class="n">${i.quantity}</td><td class="n">${i.unit_price}</td><td class="n">${(i.quantity * i.unit_price)}</td></tr>`).join("");
 
-    const subtotal = invoice.items.reduce((s, i) => s + i.qty * i.rate, 0);
-    const taxable = subtotal - invoice.discount;
-    const tax = Math.round(taxable * invoice.taxRate * 100) / 100;
-    const total = taxable + tax;
+    const subtotal = invoice.items.reduce((subtotal, item) => subtotal + item.quantity*item.unit_price, 0);
+    const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
+    const total = subtotal + tax;
     $("totals").innerHTML = `
-      <div><span>Subtotal</span><span>${money(subtotal)}</span></div>
-      <div><span>Discount</span><span>−${money(invoice.discount)}</span></div>
-      <div><span>Tax (${Math.round(invoice.taxRate * 100)}%)</span><span>${money(tax)}</span></div>
-      <div class="total"><span id="total-label"></span><span>${money(total)}</span></div>`;
+      <div><span>Subtotal</span><span>${subtotal}</span></div>
+      <div><span>Tax (${Math.round(TAX_RATE * 100)}%)</span><span>${tax}</span></div>
+      <div class="total"><span id="total-label"></span><span>${total}</span></div>`;
 
-    $("pay").textContent = invoice.pay;
-    $("notes").textContent = invoice.notes;
+      $("total-label").textContent = invoice.paid ? "Amount paid" : "Amount due";
+      $("toggle-paid").textContent = invoice.paid ? "Mark as unpaid" : "Mark as paid";
+    return invoice
 }
 
-renderInvoice()
 
 function update() {
-  const days = Math.ceil((new Date(invoice.due + "T23:59:59") - new Date()) / 86400000);
+  const days = Math.ceil((new Date(invoice.due_date + "T23:59:59") - new Date()) / 86400000);
   const s = $("status");
   if (invoice.paid) {
     s.dataset.status = "paid";
@@ -53,6 +50,7 @@ function update() {
   $("toggle-paid").textContent = invoice.paid ? "Mark as unpaid" : "Mark as paid";
 }
 
+console.log(document.getElementById("toggle-paid"))
 $("toggle-paid").addEventListener("click", () => { invoice.paid = !invoice.paid; update(); });
 $("print").addEventListener("click", () => window.print());
 update();
