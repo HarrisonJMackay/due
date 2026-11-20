@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="static/js/invoice.js" defer></script>
+<link rel="stylesheet" href="static/css/invoice.css"
+<title>Invoice INV-2026-0042</title>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Invoice <span id="number"></span></h1>
+    <span class="status" id="status"></span>
+  </header>
+
+  <div class="info">
+    <div><div class="label">From</div><div id="from"></div></div>
+    <div><div class="label">Billed to</div><div id="to"></div></div>
+    <div><div class="label">Issued</div><div id="issued"></div></div>
+    <div><div class="label">Due</div><div id="due"></div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead>
+    <tbody id="items"></tbody>
+  </table>
+
+  <div class="totals" id="totals"></div>
+
+  <p id="pay"></p>
+  <p id="notes"></p>
+
+  <button type="button" id="toggle-paid"></button>
+  <button type="button" id="print">Print or save PDF</button>
+</main>
+</body>
+</html>

@@ -1,0 +1,100 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 2rem;
+    background: #f6f7f9;
+    color: #1c2430;
+}
+
+main {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #dde1e7;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+h1 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.info {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+}
+
+.label {
+    color: #5a6575;
+    font-size: 0.85rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #dde1e7;
+}
+
+.n {
+    text-align: right;
+}
+
+.totals {
+    margin-left: auto;
+    width: 16rem;
+    margin-top: 1rem;
+}
+
+.totals div {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.15rem 0;
+}
+
+.total {
+    font-weight: 600;
+    border-top: 1px solid #1c2430;
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+}
+
+.status {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.status[data-status="paid"] {
+    background: #d9f2e1;
+    color: #1b6b3a;
+}
+
+.status[data-status="pending"] {
+    background: #fff1cc;
+    color: #8a6100;
+}
+
+.status[data-status="overdue"] {
+    background: #fbdada;
+    color: #a02020;
+}
+
+@media print {
+    button {
+        display: none;
+    }
+}
