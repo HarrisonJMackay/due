@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New invoice – Due</title>
+  <link rel="stylesheet" href="static/css/forms.css">
+</head>
+<body>
+  <main class="page page--wide">
+    <header class="page-head">
+      <a class="back" href="invoices.html">Back to invoices</a>
+      <h1>New invoice</h1>
+      <p>Choose a client, add what you're billing for, and set when payment is due.</p>
+    </header>
+
+    <form id="invoice-form" class="form">
+      <div class="field-row">
+        <div class="field">
+          <label for="client">Client</label>
+          <select id="client" name="client_id" required>
+            <option value="">Loading clients…</option>
+          </select>
+          <span class="hint">Not listed? <a href="client-form.html">Add a new client</a></span>
+        </div>
+
+        <div class="field">
+          <label for="number">Invoice number</label>
+          <input id="number" name="number" type="text" required maxlength="20"
+                 pattern="INV-[0-9]{3,}" placeholder="INV-001"
+                 title="Use the format INV-001">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="issue-date">Issue date</label>
+          <input id="issue-date" name="issue_date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="due-date">Due date</label>
+          <input id="due-date" name="due_date" type="date" required>
+        </div>
+      </div>
+
+      <div class="items-block" role="group" aria-labelledby="items-label">
+        <span id="items-label" class="label">Items</span>
+
+        <div class="item-head" aria-hidden="true">
+          <span>Description</span>
+          <span class="num">Quantity</span>
+          <span class="num">Unit price</span>
+          <span class="num">Amount</span>
+          <span></span>
+        </div>
+
+        <div id="items" class="items"></div>
+
+        <button type="button" id="add-item" class="btn btn--quiet add-item">Add item</button>
+      </div>
+
+      <div class="total">
+        <span class="total-label">Total</span>
+        <output id="total" aria-live="polite">$0.00</output>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="paid" name="paid">
+        Already paid
+      </label>
+
+      <p id="status" class="status" role="status" hidden></p>
+
+      <div class="actions">
+        <button type="submit" class="btn" id="submit-btn">Create invoice</button>
+        <a class="btn btn--quiet" href="invoices.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- One line item. Cloned by invoice-form.js. -->
+  <template id="item-template">
+    <div class="item">
+      <label class="cell">
+        <span class="cell-label">Description</span>
+        <input name="description" type="text" required maxlength="200">
+      </label>
+      <label class="cell">
+        <span class="cell-label">Quantity</span>
+        <input name="quantity" type="number" min="0.01" step="any" value="1" inputmode="decimal" required>
+      </label>
+      <label class="cell">
+        <span class="cell-label">Unit price</span>
+        <input name="unit_price" type="number" min="0" step="0.01" inputmode="decimal" required>
+      </label>
+      <div class="cell">
+        <span class="cell-label">Amount</span>
+        <output class="line-amount">$0.00</output>
+      </div>
+      <button type="button" class="link-btn remove">Remove</button>
+    </div>
+  </template>
+
+  <script src="forms.js"></script>
+  <script src="invoice-form.js"></script>
+</body>
+</html>

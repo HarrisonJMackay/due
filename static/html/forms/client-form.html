@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New client – Due</title>
+  <link rel="stylesheet" href="static/css/forms.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <a class="back" href="clients.html">Back to clients</a>
+      <h1>New client</h1>
+      <p>Add someone you invoice. They will appear in the client list when you create an invoice.</p>
+    </header>
+
+    <form id="client-form" class="form">
+      <div class="field">
+        <label for="name">Client name</label>
+        <input id="name" name="name" type="text" required maxlength="120" autocomplete="organization">
+      </div>
+
+      <div class="field">
+        <label for="contact">Contact person <span class="hint">(optional)</span></label>
+        <input id="contact" name="contact" type="text" maxlength="120" autocomplete="name">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="160" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone <span class="hint">(optional)</span></label>
+          <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address <span class="hint">(optional)</span></label>
+        <textarea id="address" name="address" maxlength="300" autocomplete="street-address"></textarea>
+      </div>
+
+      <p id="status" class="status" role="status" hidden></p>
+
+      <div class="actions">
+        <button type="submit" class="btn" id="submit-btn">Save client</button>
+        <a class="btn btn--quiet" href="clients.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="forms.js"></script>
+  <script src="client-form.js"></script>
+</body>
+</html>

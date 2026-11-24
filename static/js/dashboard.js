@@ -1,13 +1,17 @@
 const container = document.getElementById('container')
 const clientContainer = document.getElementById('client-container')
 const invoiceContainer = document.getElementById('invoice-container')
-const selector = document.getElementById("title")
+
+//new client and invoice button functionality
+const newClient = document.getElementById("new-client")
+newClient.addEventListener('click', () => window.location.href = '/new_client')
+const newInvoice = document.getElementById("new-invoice")
+newInvoice.addEventListener('click', () => window.location.href = '/new_invoice')
 
 async function loadInvoices(clientId) {
     const result = await fetch(`api/invoices?client_id=${clientId}`)
     const invoices = await result.json()
 
-    selector.addEventListener('click', loadClients)
     invoiceContainer.replaceChildren();
 
     invoices.forEach(invoice => {
@@ -18,11 +22,8 @@ async function loadInvoices(clientId) {
 }
 
 function renderInvoice(invoice){
-    selector.textContent = "Invoices"
-    selector.addEventListener('click', loadInvoices)
     window.location.href = `/invoice?id=${invoice.id}`
 }
-
 
 function renderInvoiceCard(invoice){
     const node = document.getElementById("invoice-template").content.cloneNode(true)
@@ -47,8 +48,6 @@ function renderInvoiceCard(invoice){
     
     return node
 }
-
-
 
 async function loadClients() {
     const result = await fetch("api/clients");

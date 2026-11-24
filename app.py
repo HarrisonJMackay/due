@@ -29,6 +29,14 @@ def dashboard():
 def invoice():
     return app.send_static_file('html/dash/invoice.html')
 
+@app.route("/new_client")
+def new_client():
+    return app.send_static_file('html/forms/client-form.html')
+
+@app.route("/new_invoice")
+def new_invoice():
+    return app.send_static_file('html/forms/invoice-form.html')
+
 #================= API ====================#
 @app.get("/api/clients")
 def get_clients():
@@ -56,7 +64,10 @@ def get_invoice_by_id():
             print(invoice)
             return jsonify(invoice)
             
-
+# @app.post("/api/client/add")
+# def add_client():
+#     clients = load(f"./data/users/{session.get("user_id")}/clients.json")
+#
 #================== AUTH ==================#
 @app.post("/auth/login")
 def authenticate():
