@@ -1,11 +1,15 @@
 [
     {
         "user_id": 1,
+        "name": "Harbour Design Co.",
+        "address": "742 Rue Saint-Denis, Montréal, QC",
         "email": "user1@test.ca",
         "password":"$User1@11"
     },
     {
         "user_id": 2,
+        "name": "Northline Consulting",
+        "address": "1500 Rue Peel, Montréal, QC",
         "email": "user2@test.ca",
         "password":"$User2@22"
     }

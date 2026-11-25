@@ -19,7 +19,7 @@ async function renderInvoice(){
     const client = clients.find(c => c.id === invoice.client_id)
 
     $("number").textContent = invoice.number;
-    $("from").innerHTML = user.email;
+    $("from").innerHTML = `${user.name}<br>${user.email}<br>${user.address}`;
     $("to").innerHTML = `${client.name}<br>${client.contact}<br>${client.email}<br>${client.address}`;
     $("issued").textContent = ( new Date(invoice.issue_date) ).toLocaleDateString()
     $("due").textContent = ( new Date(invoice.due_date) ).toLocaleDateString()

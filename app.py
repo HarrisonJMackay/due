@@ -45,9 +45,9 @@ def get_clients():
 
 @app.get("/api/user")
 def get_user():
-    for user in load('./data/auth/auth.json'):
+    for user in load('./data/clients/clients.json'):
         if user['user_id'] == session.get('user_id'):
-            return jsonify({'user_id': user['user_id'], 'email': user['email']})
+            return jsonify({'user_id': user['user_id'], 'name': user['name'], 'address': user['address'], 'email': user['email']})
     return jsonify({'error': 'Not logged in'}), 401
 
 @app.get("/api/invoices")
@@ -78,7 +78,7 @@ def get_invoice_by_id():
 #================== AUTH ==================#
 @app.post("/auth/login")
 def authenticate():
-    users = load('./data/auth/auth.json')
+    users = load('./data/clients/clients.json')
     auth = request.form
 
     for user in users:
