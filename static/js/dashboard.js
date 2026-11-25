@@ -60,10 +60,11 @@ async function loadClients() {
 
     //Build the elements from the server data
     clients.forEach(client => {
-        const clientElement = document.createElement('a')
+        const clientElement = document.createElement('button')
+        clientElement.type = 'button'
         clientElement.id = client.id
-        clientElement.classList.add("name-container") 
-        clientElement.innerHTML = client.name
+        clientElement.classList.add("client-tab")
+        clientElement.textContent = client.name
         clientElement.addEventListener('click', (event) => {
             changeClientTab(event)
             loadInvoices(client.id)
@@ -83,7 +84,7 @@ function changeClientTab(event){
         client.classList.remove("active-client")
     })
 
-    event.target.classList.add("active-client")
+    event.currentTarget.classList.add("active-client")
 }
 
 loadClients()
