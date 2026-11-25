@@ -4,15 +4,23 @@ const $ = id => document.getElementById(id);
 const TAX_RATE = 0.15
 
 //call the function to get and render the invoice, then store the invoice for updates
-const invoice = renderInvoice()
+let invoice
+renderInvoice().then(result => {
+    invoice = result
+    update()
+})
 
 async function renderInvoice(){
-    const response = await fetch(`/api/invoice/id?id=${invoiceId}`)
-    const invoice = await response.json() 
+    const [invoice, clients, user] = await Promise.all([
+        fetch(`/api/invoice/id?id=${invoiceId}`).then(r => r.json()),
+        fetch("/api/clients").then(r => r.json()),
+        fetch("/api/user").then(r => r.json()),
+    ])
+    const client = clients.find(c => c.id === invoice.client_id)
 
     $("number").textContent = invoice.number;
-    $("from").innerHTML = "TEMP DATA";
-    $("to").innerHTML = "ADDRESS_DATA";
+    $("from").innerHTML = user.email;
+    $("to").innerHTML = `${client.name}<br>${client.contact}<br>${client.email}<br>${client.address}`;
     $("issued").textContent = ( new Date(invoice.issue_date) ).toLocaleDateString()
     $("due").textContent = ( new Date(invoice.due_date) ).toLocaleDateString()
 
@@ -34,7 +42,7 @@ async function renderInvoice(){
 
 
 function update() {
-  const days = Math.ceil((new Date(invoice.due_date + "T23:59:59") - new Date()) / 86400000);
+  const days = Math.ceil((new Date(invoice.due_date) - new Date()) / 86400000);
   const s = $("status");
   if (invoice.paid) {
     s.dataset.status = "paid";
@@ -53,4 +61,3 @@ function update() {
 console.log(document.getElementById("toggle-paid"))
 $("toggle-paid").addEventListener("click", () => { invoice.paid = !invoice.paid; update(); });
 $("print").addEventListener("click", () => window.print());
-update();

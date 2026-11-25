@@ -80,6 +80,13 @@
   text-decoration: underline;
 }
 
+.login .form-error {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 14px;
+  color: #ff6b6b;
+}
+
 .login .cta {
   width: 100%;
   min-width: 0;

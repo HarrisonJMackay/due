@@ -22,38 +22,58 @@ passwordInput.addEventListener('input', event =>{
     }
 })
 
+const errorMessage = document.getElementById('login-error')
+
+function showError(message){
+    errorMessage.textContent = message;
+    errorMessage.hidden = false;
+}
+
+function clearError(){
+    errorMessage.textContent = '';
+    errorMessage.hidden = true;
+}
+
+// Hide the error once the user starts correcting their details
+emailInput.addEventListener('input', clearError)
+passwordInput.addEventListener('input', clearError)
+
 form.addEventListener('submit', async e => {
     e.preventDefault();
+    clearError();
 
     const formData = new FormData(form);
     const email = formData.get("email");
     const password = formData.get("password");
 
-     
-    if (emailTest.test(email) && passwordTest.test(password)){
-        try{
-            await login(formData)
-            window.location.href = '/dashboard'
-        }catch(error){
-             console.log(error)
-        }
+    if (!emailTest.test(email) || !passwordTest.test(password)){
+        showError('Invalid email or password');
+        return;
     }
 
-    console.log(`email: ${email} \npassword: ${password}`);
-
-
-}) 
+    try{
+        await login(formData)
+        window.location.href = '/dashboard'
+    }catch(error){
+        showError(error.message)
+    }
+})
 
 async function login(formData){
-    const response = await fetch("/auth/login", {
-        method: "POST",
-        body: formData
+    let response;
+    try{
+        response = await fetch("/auth/login", {
+            method: "POST",
+            body: formData
         });
+    }catch{
+        throw new Error("Could not reach the server. Try again.")
+    }
 
-    const result = await response.json();
-    
+    const result = await response.json().catch(() => ({}));
+
     if (!response.ok){
-        throw new Error("Login Failed")
+        throw new Error(result.error || "Login failed. Try again.")
     }
 
     return result

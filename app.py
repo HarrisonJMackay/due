@@ -43,6 +43,13 @@ def get_clients():
     print(f'Sending Client list for user_id: {session.get("user_id")}')
     return jsonify(load(f"./data/users/{session.get("user_id")}/clients.json"))
 
+@app.get("/api/user")
+def get_user():
+    for user in load('./data/auth/auth.json'):
+        if user['user_id'] == session.get('user_id'):
+            return jsonify({'user_id': user['user_id'], 'email': user['email']})
+    return jsonify({'error': 'Not logged in'}), 401
+
 @app.get("/api/invoices")
 def get_invoices():
     client_id = request.args.get('client_id', type=int)
