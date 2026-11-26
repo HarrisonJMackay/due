@@ -15,26 +15,38 @@ let invoice
 renderInvoice().then(result => {
     invoice = result
     update()
-})
+}).catch(err => console.error(err))
+
+// Escape user-entered text before putting it into innerHTML
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
+// 0.09975 -> "9.975%"
+const pct = r => `${+(r * 100).toFixed(3)}%`
 
 async function renderInvoice(){
-    const [invoice, clients, user] = await Promise.all([
-        fetch(`/api/invoice/id?id=${invoiceId}`).then(r => r.json()),
+    const [invoiceRes, clients, user] = await Promise.all([
+        fetch(`/api/invoice/id?id=${invoiceId}`),
         fetch("/api/clients").then(r => r.json()),
         fetch("/api/user").then(r => r.json()),
     ])
+    if (!invoiceRes.ok) {
+        $("number").textContent = "Invoice not found";
+        throw new Error(`Invoice ${invoiceId} not found`);
+    }
+    const invoice = await invoiceRes.json()
     const client = clients.find(c => c.id === invoice.client_id)
+    if (!client) {
+        $("number").textContent = "Client not found for this invoice";
+        throw new Error(`Client ${invoice.client_id} not found`);
+    }
 
-
-function renderInvoice(invoice){
     $("number").textContent = invoice.number;
-    $("from").innerHTML = `${user.name}<br>${user.email}<br>${user.address}`;
-    $("to").innerHTML = `${client.name}<br>${client.contact}<br>${client.email}<br>${client.address}`;
+    $("from").innerHTML = [user.name, user.email, user.address].map(esc).join("<br>");
+    $("to").innerHTML = [client.name, client.contact, client.email, client.address].map(esc).join("<br>");
     $("issued").textContent = ( new Date(invoice.issue_date) ).toLocaleDateString()
     $("due").textContent = ( new Date(invoice.due_date) ).toLocaleDateString()
 
     $("items").innerHTML = invoice.items.map(i => `
-      <tr><td>${i.description}</td><td class="n">${i.quantity}</td><td class="n">${money(i.unit_price)}</td><td class="n">${money(i.quantity * i.unit_price)}</td></tr>`).join("");
+      <tr><td>${esc(i.description)}</td><td class="n">${i.quantity}</td><td class="n">${money(i.unit_price)}</td><td class="n">${money(i.quantity * i.unit_price)}</td></tr>`).join("");
 
     const subtotal = round2(invoice.items.reduce((subtotal, item) => subtotal + item.quantity*item.unit_price, 0));
     const gst = round2(subtotal * GST_RATE);
@@ -42,8 +54,8 @@ function renderInvoice(invoice){
     const total = round2(subtotal + gst + qst);
     $("totals").innerHTML = `
       <div><span>Subtotal</span><span>${money(subtotal)}</span></div>
-      <div><span>GST / TPS (5%)</span><span>${money(gst)}</span></div>
-      <div><span>QST / TVQ (9.975%)</span><span>${money(qst)}</span></div>
+      <div><span>GST / TPS (${pct(GST_RATE)})</span><span>${money(gst)}</span></div>
+      <div><span>QST / TVQ (${pct(QST_RATE)})</span><span>${money(qst)}</span></div>
       <div class="total"><span id="total-label"></span><span>${money(total)}</span></div>`;
 
     // Income tax is owed on earnings (subtotal), not on the sales tax collected
@@ -53,8 +65,7 @@ function renderInvoice(invoice){
       <div class="amount">${money(withhold)}</div>
       <div class="note">${Math.round(INCOME_TAX_WITHHOLD_RATE * 100)}% of the ${money(subtotal)} subtotal (estimate, before sales tax)</div>`;
 
-      $("total-label").textContent = invoice.paid ? "Amount paid" : "Amount due";
-      $("toggle-paid").textContent = invoice.paid ? "Mark as unpaid" : "Mark as paid";
+    return invoice
 }
 
 

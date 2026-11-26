@@ -70,7 +70,7 @@ def get_invoice_by_id():
         if invoice['id'] == invoice_id:
             print(invoice)
             return jsonify(invoice)
-    return {"error": "Invoice not found"}
+    return jsonify({"error": "Invoice not found"}), 404
             
 @app.route("/favicon.ico")
 def favicon():
