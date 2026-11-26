@@ -1,7 +1,14 @@
 const params = new URLSearchParams(window.location.search)
 const invoiceId = parseInt(params.get("id"))
 const $ = id => document.getElementById(id);
-const TAX_RATE = 0.15
+// Quebec sales taxes: both are charged on the subtotal (QST is not compounded on GST)
+const GST_RATE = 0.05
+const QST_RATE = 0.09975
+const round2 = n => Math.round(n * 100) / 100
+const money = n => n.toLocaleString("en-CA", { style: "currency", currency: "CAD" })
+// Portion of earned income to set aside for income tax (federal + provincial + QPP).
+// This is an estimate only, so adjust it to match your own tax bracket.
+const INCOME_TAX_WITHHOLD_RATE = 0.30
 
 //call the function to get and render the invoice, then store the invoice for updates
 let invoice
@@ -18,6 +25,8 @@ async function renderInvoice(){
     ])
     const client = clients.find(c => c.id === invoice.client_id)
 
+
+function renderInvoice(invoice){
     $("number").textContent = invoice.number;
     $("from").innerHTML = `${user.name}<br>${user.email}<br>${user.address}`;
     $("to").innerHTML = `${client.name}<br>${client.contact}<br>${client.email}<br>${client.address}`;
@@ -25,19 +34,27 @@ async function renderInvoice(){
     $("due").textContent = ( new Date(invoice.due_date) ).toLocaleDateString()
 
     $("items").innerHTML = invoice.items.map(i => `
-      <tr><td>${i.description}</td><td class="n">${i.quantity}</td><td class="n">${i.unit_price}</td><td class="n">${(i.quantity * i.unit_price)}</td></tr>`).join("");
+      <tr><td>${i.description}</td><td class="n">${i.quantity}</td><td class="n">${money(i.unit_price)}</td><td class="n">${money(i.quantity * i.unit_price)}</td></tr>`).join("");
 
-    const subtotal = invoice.items.reduce((subtotal, item) => subtotal + item.quantity*item.unit_price, 0);
-    const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
-    const total = subtotal + tax;
+    const subtotal = round2(invoice.items.reduce((subtotal, item) => subtotal + item.quantity*item.unit_price, 0));
+    const gst = round2(subtotal * GST_RATE);
+    const qst = round2(subtotal * QST_RATE);
+    const total = round2(subtotal + gst + qst);
     $("totals").innerHTML = `
-      <div><span>Subtotal</span><span>${subtotal}</span></div>
-      <div><span>Tax (${Math.round(TAX_RATE * 100)}%)</span><span>${tax}</span></div>
-      <div class="total"><span id="total-label"></span><span>${total}</span></div>`;
+      <div><span>Subtotal</span><span>${money(subtotal)}</span></div>
+      <div><span>GST / TPS (5%)</span><span>${money(gst)}</span></div>
+      <div><span>QST / TVQ (9.975%)</span><span>${money(qst)}</span></div>
+      <div class="total"><span id="total-label"></span><span>${money(total)}</span></div>`;
+
+    // Income tax is owed on earnings (subtotal), not on the sales tax collected
+    const withhold = round2(subtotal * INCOME_TAX_WITHHOLD_RATE);
+    $("withholding").innerHTML = `
+      <div class="label">Set aside for income tax</div>
+      <div class="amount">${money(withhold)}</div>
+      <div class="note">${Math.round(INCOME_TAX_WITHHOLD_RATE * 100)}% of the ${money(subtotal)} subtotal (estimate, before sales tax)</div>`;
 
       $("total-label").textContent = invoice.paid ? "Amount paid" : "Amount due";
       $("toggle-paid").textContent = invoice.paid ? "Mark as unpaid" : "Mark as paid";
-    return invoice
 }
 
 
@@ -58,6 +75,5 @@ function update() {
   $("toggle-paid").textContent = invoice.paid ? "Mark as unpaid" : "Mark as paid";
 }
 
-console.log(document.getElementById("toggle-paid"))
 $("toggle-paid").addEventListener("click", () => { invoice.paid = !invoice.paid; update(); });
 $("print").addEventListener("click", () => window.print());

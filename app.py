@@ -70,11 +70,11 @@ def get_invoice_by_id():
         if invoice['id'] == invoice_id:
             print(invoice)
             return jsonify(invoice)
+    return {"error": "Invoice not found"}
             
-# @app.post("/api/client/add")
-# def add_client():
-#     clients = load(f"./data/users/{session.get("user_id")}/clients.json")
-#
+@app.route("/favicon.ico")
+def favicon():
+    return app.send_static_file("favicon.ico")
 #================== AUTH ==================#
 @app.post("/auth/login")
 def authenticate():

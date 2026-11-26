@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="static/js/invoice.js" defer></script>
-<link rel="stylesheet" href="static/css/invoice.css"
+<link rel="stylesheet" href="static/css/invoice.css">
 </head>
 <body>
 <main>
@@ -27,8 +27,12 @@
 
   <div class="totals" id="totals"></div>
 
-  <button type="button" id="toggle-paid"></button>
-  <button type="button" id="print">Print or save PDF</button>
+  <div class="withholding" id="withholding"></div>
+
+  <div class="actions">
+    <button type="button" class="btn" id="toggle-paid"></button>
+    <button type="button" class="btn btn--quiet" id="print">Print or save PDF</button>
+  </div>
 </main>
 </body>
 </html>
