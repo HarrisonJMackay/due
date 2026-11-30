@@ -4,14 +4,13 @@
         "name": "Harbour Design Co.",
         "address": "742 Rue Saint-Denis, Montréal, QC",
         "email": "user1@test.ca",
-        "password":"$User1@11"
+        "password": "scrypt:32768:8:1$fEFJmmEY6wgRoFF9$fa79e8efbffd6e6bc53030dcdc7c5e23a1d9863b71f98994c66078a809a78f7380d8d498fc310880fa22ee4e8166cec7ea00e5c948e99cd1da29f55e857fd511"
     },
     {
         "user_id": 2,
         "name": "Northline Consulting",
         "address": "1500 Rue Peel, Montréal, QC",
         "email": "user2@test.ca",
-        "password":"$User2@22"
+        "password": "scrypt:32768:8:1$SpNHqeUMfLjiu8b7$e3b0e634b8d6e0c41d9e0c8b847b8f6aabdde8aa0e3d918eb070dc20bd1d1f7b641e36ee51700082a7dd6cc0ed2895bd5cd524c376b4b7c2ce9888829dba3aa5"
     }
 ]
-

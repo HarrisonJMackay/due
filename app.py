@@ -82,7 +82,7 @@ def authenticate():
     auth = request.form
 
     for user in users:
-        if user["email"] == auth.get('email') and user['password'] == auth.get('password'):
+        if user["email"] == auth.get('email') and check_password_hash(user['password'], auth.get('password', '')):
             session['user_id'] = user['user_id']
             return jsonify({'user_id': user['user_id']}), 200
 
