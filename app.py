@@ -77,6 +77,27 @@ def add_client():
 
     return jsonify(client), 201
 
+@app.delete("/api/clients/<int:client_id>")
+def remove_client(client_id):
+    user_id = session.get('user_id')
+    clients_path = f"./data/users/{user_id}/clients.json"
+    invoices_path = f"./data/users/{user_id}/invoices.json"
+    clients = load(clients_path)
+
+    remaining = [c for c in clients if c['id'] != client_id]
+    if len(remaining) == len(clients):
+        return jsonify({'error': 'Client not found'}), 404
+
+    # Remove the client's invoices too, so none point at a missing client
+    invoices = [i for i in load(invoices_path) if i['client_id'] != client_id]
+
+    with open(clients_path, 'w', encoding='utf-8') as f:
+        json.dump(remaining, f, indent=2, ensure_ascii=False)
+    with open(invoices_path, 'w', encoding='utf-8') as f:
+        json.dump(invoices, f, indent=2, ensure_ascii=False)
+
+    return jsonify({'removed': client_id}), 200
+
 @app.get("/api/user")
 def get_user():
     for user in load('./data/clients/clients.json'):

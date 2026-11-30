@@ -8,6 +8,24 @@ newClient.addEventListener('click', () => window.location.href = '/new_client')
 const newInvoice = document.getElementById("new-invoice")
 newInvoice.addEventListener('click', () => window.location.href = '/new_invoice')
 
+//remove the selected client (and their invoices)
+const removeClient = document.getElementById("remove-client")
+removeClient.addEventListener('click', async () => {
+    const active = clientContainer.querySelector('.active-client')
+    if (!active) return
+
+    if (!confirm(`Remove ${active.textContent}? This also deletes all of their invoices.`)) return
+
+    const result = await fetch(`/api/clients/${active.id}`, { method: 'DELETE' })
+    if (!result.ok) {
+        alert('Could not remove the client.')
+        return
+    }
+
+    removeClient.disabled = true
+    loadClients()
+})
+
 async function loadInvoices(clientId) {
     const result = await fetch(`api/invoices?client_id=${clientId}`)
     const invoices = await result.json()
@@ -85,6 +103,7 @@ function changeClientTab(event){
     })
 
     event.currentTarget.classList.add("active-client")
+    removeClient.disabled = false
 }
 
 loadClients()

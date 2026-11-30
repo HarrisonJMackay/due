@@ -117,6 +117,22 @@ body {
     border-color: #2e3a4a;
 }
 
+.header-btn-danger {
+    color: #a02020;
+}
+
+.header-btn-danger:hover {
+    background: #fbdada;
+    border-color: #f0b4b4;
+}
+
+.header-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #fff;
+    border-color: #dde1e7;
+}
+
 /* Client selector: segmented tab bar matching the invoice cards */
 .client-bar {
     display: flex;
