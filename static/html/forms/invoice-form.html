@@ -12,27 +12,18 @@
   </header>
   <main class="page page--wide">
     <header class="page-head">
-      <a class="back" href="invoices.html">Back to invoices</a>
+      <a class="back" href="/dashboard">Back to invoices</a>
       <h1>New invoice</h1>
       <p>Choose a client, add what you're billing for, and set when payment is due.</p>
     </header>
 
     <form id="invoice-form" class="form">
-      <div class="field-row">
-        <div class="field">
-          <label for="client">Client</label>
-          <select id="client" name="client_id" required>
-            <option value="">Loading clients…</option>
-          </select>
-          <span class="hint">Not listed? <a href="client-form.html">Add a new client</a></span>
-        </div>
-
-        <div class="field">
-          <label for="number">Invoice number</label>
-          <input id="number" name="number" type="text" required maxlength="20"
-                 pattern="INV-[0-9]{3,}" placeholder="INV-001"
-                 title="Use the format INV-001">
-        </div>
+      <div class="field">
+        <label for="client">Client</label>
+        <select id="client" name="client_id" required>
+          <option value="">Loading clients…</option>
+        </select>
+        <span class="hint">Not listed? <a href="/new_client">Add a new client</a></span>
       </div>
 
       <div class="field-row">
@@ -77,7 +68,7 @@
 
       <div class="actions">
         <button type="submit" class="btn" id="submit-btn">Create invoice</button>
-        <a class="btn btn--quiet" href="invoices.html">Cancel</a>
+        <a class="btn btn--quiet" href="/dashboard">Cancel</a>
       </div>
     </form>
   </main>
@@ -105,7 +96,7 @@
     </div>
   </template>
 
-  <script src="forms.js"></script>
-  <script src="invoice-form.js"></script>
+  <script src="/static/js/forms.js"></script>
+  <script src="/static/js/invoice-form.js"></script>
 </body>
 </html>

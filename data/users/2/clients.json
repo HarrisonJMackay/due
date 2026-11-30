@@ -43,5 +43,23 @@
     "email": "alicia@waynedesign.co",
     "phone": "450-555-0105",
     "address": "17 Rue Principale, Laval, QC"
+  },
+  {
+    "id": 6,
+    "user_id": 2,
+    "name": "Harrison Mackay",
+    "contact": "Harrison Mackay",
+    "email": "harrison.mackay4@gmail.com",
+    "phone": "2267916647",
+    "address": "2692 St Charles St"
+  },
+  {
+    "id": 7,
+    "user_id": 2,
+    "name": "Client",
+    "contact": "Harrison Mackay",
+    "email": "harrison.mackay4@gmail.com",
+    "phone": "2267916647",
+    "address": "2692 St Charles St"
   }
 ]

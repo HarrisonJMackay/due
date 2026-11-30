@@ -1,5 +1,16 @@
-const LOGIN_PAGE = "login.html";
+const LOGIN_PAGE = "/login";
 
+// fetch() that sends JSON and sends the user to the login page if their session has ended.
+async function apiFetch(url, options = {}) {
+  const res = await fetch(url, {
+    ...options,
+    headers: { "Content-Type": "application/json" },
+  });
+  if (res.status === 401) {
+    window.location.href = LOGIN_PAGE;
+  }
+  return res;
+}
 
 function showStatus(el, message, type) {
   el.textContent = message;

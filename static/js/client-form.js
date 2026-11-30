@@ -9,7 +9,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   showStatus(statusEl, "", "error");
 
-  // The server assigns id and user_id (user_id comes from the JWT), so the form only sends these.
+  // The server assigns id and user_id (user_id comes from the session), so the form only sends these.
   const data = Object.fromEntries(new FormData(form));
   const client = {
     name: data.name.trim(),

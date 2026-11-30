@@ -3,7 +3,6 @@ const INVOICES_URL = "/api/invoices";
 
 const form = document.getElementById("invoice-form");
 const clientSelect = document.getElementById("client");
-const numberInput = document.getElementById("number");
 const issueInput = document.getElementById("issue-date");
 const dueInput = document.getElementById("due-date");
 const paidInput = document.getElementById("paid");
@@ -136,10 +135,9 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  // The server assigns id and user_id (user_id comes from the JWT).
+  // The server assigns id and user_id (user_id comes from the session).
   const invoice = {
     client_id: Number(clientSelect.value),
-    number: numberInput.value.trim(),
     issue_date: toIso(issueInput.value),
     due_date: toIso(dueInput.value),
     paid: paidInput.checked,
@@ -159,12 +157,13 @@ form.addEventListener("submit", async (event) => {
       return;
     }
 
-    showStatus(statusEl, `Invoice ${invoice.number} created.`, "success");
+    const saved = await res.json();
+    showStatus(statusEl, `Invoice ${saved.number} created.`, "success");
     form.reset();
     itemsEl.replaceChildren();
     addItem();
     resetDates();
-    numberInput.focus();
+    clientSelect.focus();
   } catch {
     showStatus(statusEl, "Could not reach the server. Check your connection and try again.", "error");
   } finally {
