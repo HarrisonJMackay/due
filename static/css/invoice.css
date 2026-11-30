@@ -153,6 +153,18 @@ td {
     border-color: #b9c0ca;
 }
 
+.btn--danger {
+    margin-left: auto;
+    color: #a02020;
+    background: transparent;
+    border-color: #dde1e7;
+}
+
+.btn--danger:hover {
+    background: #fbdada;
+    border-color: #f0b4b4;
+}
+
 @media print {
     .actions,
     .withholding {

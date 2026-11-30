@@ -162,6 +162,20 @@ def add_invoice():
 
     return jsonify(invoice), 201
 
+@app.delete("/api/invoices/<int:invoice_id>")
+def remove_invoice(invoice_id):
+    path = f"./data/users/{session.get('user_id')}/invoices.json"
+    invoices = load(path)
+
+    remaining = [i for i in invoices if i['id'] != invoice_id]
+    if len(remaining) == len(invoices):
+        return jsonify({'error': 'Invoice not found'}), 404
+
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(remaining, f, indent=2, ensure_ascii=False)
+
+    return jsonify({'removed': invoice_id}), 200
+
 @app.get("/api/invoice/id")
 def get_invoice_by_id():
     invoice_id = request.args.get('id', type=int)

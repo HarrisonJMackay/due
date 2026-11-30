@@ -88,3 +88,14 @@ function update() {
 
 $("toggle-paid").addEventListener("click", () => { invoice.paid = !invoice.paid; update(); });
 $("print").addEventListener("click", () => window.print());
+
+$("delete").addEventListener("click", async () => {
+  if (!confirm(`Delete invoice ${invoice?.number ?? ""}? This can't be undone.`)) return;
+
+  const res = await fetch(`/api/invoices/${invoiceId}`, { method: "DELETE" });
+  if (!res.ok) {
+    alert("Could not delete the invoice.");
+    return;
+  }
+  window.location.href = "/dashboard";
+});
