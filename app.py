@@ -1,6 +1,6 @@
 import json
 import os
-from flask import Flask, jsonify, request, session
+from flask import Flask, jsonify, request, session, redirect
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv 
 
@@ -12,6 +12,15 @@ app.config['SECRET_KEY']= os.environ.get('SECRET_KEY')
 def load(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+@app.before_request
+def require_login():
+    if 'user_id' in session:
+        return
+    if request.path in ('/dashboard', '/invoice', '/new_client', '/new_invoice'):
+        return redirect('/login')
+    if request.path.startswith('/api/'):
+        return jsonify({'error': 'Not logged in'}), 401
 
 @app.route("/")
 def home():
