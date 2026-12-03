@@ -11,6 +11,13 @@ if (registering){
     document.title = 'Register - Due'
     document.querySelectorAll('.register-only').forEach(field => field.hidden = false)
     document.getElementById('name').required = true
+    const toggle = document.getElementById('toggle')
+    toggle.textContent = "Sign in"
+    toggle.href = "/login"
+} else {
+  const toggle = document.getElementById('toggle')
+  toggle.textContent = "Sign up"
+  toggle.href = "/login?mode=register"
 }
 
 const emailTest =/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ 
@@ -102,3 +109,5 @@ async function submit(url, formData){
 
     return result
 }
+
+
