@@ -12,7 +12,7 @@
   <div class="page">
     <header class="header">
       <a class="logo" href="home.html">Due</a>
-      <a class="sign-in" href="#">Sign up</a>
+      <a class="sign-in" href="/login?mode=register">Sign up</a>
     </header>
 
     <main class="hero login">
@@ -29,9 +29,19 @@
           <input id="password" name="password" type="password" required>
         </div>
 
+        <div class="field register-only" hidden>
+          <label for="name">Business name</label>
+          <input id="name" name="name" type="text">
+        </div>
+
+        <div class="field register-only" hidden>
+          <label for="address">Address</label>
+          <input id="address" name="address" type="text">
+        </div>
+
         <p class="form-error" id="login-error" role="alert" hidden></p>
 
-        <button type="submit" class="cta">Log in</button>
+        <button type="submit" class="cta" id="submit-btn">Log in</button>
       </form>
     </main>
 

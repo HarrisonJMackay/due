@@ -7,7 +7,7 @@ const QST_RATE = 0.09975
 const round2 = n => Math.round(n * 100) / 100
 const money = n => n.toLocaleString("en-CA", { style: "currency", currency: "CAD" })
 // Portion of earned income to set aside for income tax (federal + provincial + QPP).
-// This is an estimate only, so adjust it to match your own tax bracket.
+// This is an estimate only, will eventually implement the option to set this or estimate it based on income.
 const INCOME_TAX_WITHHOLD_RATE = 0.30
 
 //call the function to get and render the invoice, then store the invoice for updates

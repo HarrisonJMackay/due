@@ -202,3 +202,38 @@ def authenticate():
 
 
     return jsonify({'error': 'Invalid email or password'}), 401
+
+@app.post("/auth/register")
+def register():
+    users_path = './data/clients/clients.json'
+    users = load(users_path)
+    form = request.form
+    email = form.get('email', '').strip()
+    password = form.get('password', '')
+    name = form.get('name', '').strip()
+
+    if not email or not password or not name:
+        return jsonify({'error': 'Email, password and business name are required'}), 400
+    if any(u['email'] == email for u in users):
+        return jsonify({'error': 'An account with that email already exists'}), 409
+
+    user_id = max((u['user_id'] for u in users), default=0) + 1
+    users.append({
+        'user_id': user_id,
+        'name': name,
+        'address': form.get('address', '').strip(),
+        'email': email,
+        'password': generate_password_hash(password),
+    })
+    with open(users_path, 'w', encoding='utf-8') as f:
+        json.dump(users, f, indent=4, ensure_ascii=False)
+
+    # Give the new user their own folder with empty client and invoice lists
+    user_dir = f"./data/users/{user_id}"
+    os.makedirs(user_dir, exist_ok=True)
+    for filename in ('clients.json', 'invoices.json'):
+        with open(f"{user_dir}/{filename}", 'w', encoding='utf-8') as f:
+            json.dump([], f)
+
+    session['user_id'] = user_id
+    return jsonify({'user_id': user_id}), 201

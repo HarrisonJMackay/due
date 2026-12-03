@@ -76,7 +76,7 @@ function field(row, name) {
   return row.querySelector(`[name="${name}"]`);
 }
 
-// Rounded to cents so totals never show floating-point noise.
+// Rounded to cents
 function lineAmount(row) {
   const qty = parseFloat(field(row, "quantity").value);
   const price = parseFloat(field(row, "unit_price").value);

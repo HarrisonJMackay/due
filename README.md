@@ -39,7 +39,7 @@ If `SECRET_KEY` is missing, the pages still load, but login fails because Flask 
 Either run the helper script:
 
 ```bash
-./compile.sh                     # first time: chmod +x compile.sh
+./run.sh                     # first time: chmod +x compile.sh
 ```
 
 or run Flask directly, with the virtual environment active:
@@ -56,10 +56,10 @@ If port 5000 is taken (on macOS, AirPlay Receiver uses it), add `--port 5001` an
 
 Open http://127.0.0.1:5000 and go to **/login**. There are two sample accounts:
 
-| Account | Email           |
-|---------|-----------------|
-| User 1  | `user1@test.ca` |
-| User 2  | `user2@test.ca` |
+| Account | Email           |Password
+|---------|-----------------|-----------
+| User 1  | `user1@test.ca` |`$User1@11`
+| User 2  | `user2@test.ca` |`$User2@22`
 
 Passwords are stored only as scrypt hashes in `data/clients/clients.json`. The login form only accepts passwords that are at least 8 characters long and include an uppercase letter, a lowercase letter, a digit and a symbol.
 
@@ -69,6 +69,8 @@ To set a new password for an account, replace that account's `"password"` value 
 python3 -c "from werkzeug.security import generate_password_hash as h; print(h('NewPass123!'))"
 ```
 
+You may also create a new account to test features by going through the "sign up" process.
+
 ## 6. Using the app
 
 - **Dashboard** (`/dashboard`): your clients appear as tabs. Click a tab to see that client's invoices.
@@ -76,7 +78,9 @@ python3 -c "from werkzeug.security import generate_password_hash as h; print(h('
 - **New invoice** (`/new_invoice`): pick a client, set the dates and add line items. The server assigns the invoice number.
 - Deleting a client also deletes that client's invoices.
 
-Every change is written straight to `data/users/<user_id>/`. To reset the sample data, run `git checkout -- data/`.
+Changes are written straight to `data/users/<user_id>/`. To reset evrything run:  
+`git reset --hard HEAD
+git clean -fd`
 
 ## Troubleshooting
 

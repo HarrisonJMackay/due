@@ -23,6 +23,10 @@
   gap: 8px;
 }
 
+.field[hidden] {
+  display: none;
+}
+
 .field label {
   font-size: 14px;
   color: #b3b3b3;
